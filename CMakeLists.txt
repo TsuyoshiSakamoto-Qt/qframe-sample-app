@@ -18,6 +18,8 @@ qt_add_executable(QFrameSample
     preferencesframe.h
     settingsframe.cpp
     settingsframe.h
+    style.cpp
+    style.h
 )
 
 target_link_libraries(QFrameSample
