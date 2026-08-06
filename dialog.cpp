@@ -25,7 +25,7 @@ Dialog::Dialog(QWidget *parent)
 {
     setObjectName("dialog");
     setWindowTitle("QFrame Example");
-    resize(700, 590);
+    resize(800, 680);
 
     auto *userInfoFrame = createUserInfoFrame();
     auto *contactFrame = createContactFrame();
@@ -70,13 +70,22 @@ void Dialog::onSaveButtonClicked()
     if (!model)
         return;
 
+    auto *countryItem = new QStandardItem(countryCombo ? countryCombo->currentText() : QString());
+    auto *ageItem = new QStandardItem(ageSpin ? QString::number(ageSpin->value()) : QString());
+    auto *birthdayItem = new QStandardItem(birthdayEdit ? birthdayEdit->date().toString("yyyy/MM/dd") : QString());
+
+    // Country / Age / Birthdayは中央揃えで表示する
+    countryItem->setTextAlignment(Qt::AlignCenter);
+    ageItem->setTextAlignment(Qt::AlignCenter);
+    birthdayItem->setTextAlignment(Qt::AlignCenter);
+
     const QList<QStandardItem *> rowItems = {
         new QStandardItem(nameEdit ? nameEdit->text() : QString()),
         new QStandardItem(mailEdit ? mailEdit->text() : QString()),
         new QStandardItem(addressEdit ? addressEdit->text() : QString()),
-        new QStandardItem(countryCombo ? countryCombo->currentText() : QString()),
-        new QStandardItem(ageSpin ? QString::number(ageSpin->value()) : QString()),
-        new QStandardItem(birthdayEdit ? birthdayEdit->date().toString("yyyy/MM/dd") : QString()),
+        countryItem,
+        ageItem,
+        birthdayItem,
     };
 
     // 1件のレコードとしてテーブルの末尾に追加する

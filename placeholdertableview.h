@@ -14,6 +14,12 @@ public:
 
 protected:
     void paintEvent(QPaintEvent *event) override;
+    void resizeEvent(QResizeEvent *event) override;
+
+private:
+    // 起動時に一度だけ列幅を均等割り付けするためのフラグ
+    // （それ以降はユーザーが自由にドラッグして幅を変更できる）
+    bool m_initialColumnWidthsApplied = false;
 };
 
 #endif // PLACEHOLDERTABLEVIEW_H

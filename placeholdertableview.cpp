@@ -5,6 +5,7 @@
 #include <QColor>
 #include <QHeaderView>
 #include <QAbstractItemModel>
+#include <QResizeEvent>
 
 PlaceholderTableView::PlaceholderTableView(QWidget *parent)
     : QTableView(parent)
@@ -51,4 +52,26 @@ void PlaceholderTableView::paintEvent(QPaintEvent *event)
             break;
         painter.drawLine(x, startY, x, viewportHeight);
     }
+}
+
+void PlaceholderTableView::resizeEvent(QResizeEvent *event)
+{
+    QTableView::resizeEvent(event);
+
+    // 起動して実際の幅が確定した最初のタイミングでだけ、列を均等割り付けにする
+    // （setSectionResizeMode(Stretch)を使うとユーザーがドラッグで幅を変更できなくなるため、
+    //   ここで一度だけ幅を計算して設定し、リサイズモードはInteractive（既定）のままにしておく）
+    if (m_initialColumnWidthsApplied)
+        return;
+
+    const int columnCount = horizontalHeader() ? horizontalHeader()->count() : 0;
+    const int availableWidth = viewport()->width();
+    if (columnCount <= 0 || availableWidth <= 0)
+        return;
+
+    const int columnWidth = availableWidth / columnCount;
+    for (int col = 0; col < columnCount; ++col)
+        setColumnWidth(col, columnWidth);
+
+    m_initialColumnWidthsApplied = true;
 }

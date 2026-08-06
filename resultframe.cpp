@@ -33,6 +33,10 @@ QFrame *createResultFrame()
     auto *tableView = new PlaceholderTableView;
     tableView->setObjectName("resultTableView");
     tableView->setModel(model);
+
+    // 列幅の均等割り付けは PlaceholderTableView::resizeEvent() で
+    // 起動時に一度だけ行う（その後はユーザーがドラッグで自由に幅を変更できる）
+    // 加えて、最後の列（Birthday）だけウィンドウのリサイズに追従して伸縮させる
     tableView->horizontalHeader()->setStretchLastSection(true);
 
     // タイトル部分（列見出し）の高さをデータ行と揃える
