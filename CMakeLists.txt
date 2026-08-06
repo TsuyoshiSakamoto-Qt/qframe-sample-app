@@ -20,6 +20,10 @@ qt_add_executable(QFrameSample
     settingsframe.h
     style.cpp
     style.h
+    placeholdertableview.cpp
+    placeholdertableview.h
+    resultframe.cpp
+    resultframe.h
 )
 
 target_link_libraries(QFrameSample
