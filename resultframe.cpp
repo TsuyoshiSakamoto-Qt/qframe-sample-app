@@ -13,6 +13,7 @@
 #include <QModelIndex>
 
 #include <algorithm>
+#include <QDebug>
 
 QFrame *createResultFrame()
 {
@@ -75,6 +76,8 @@ QFrame *createResultFrame()
 
         for (int row : rows)
             model->removeRow(row);
+
+        qDebug() << "Deleted selected rows. Current row count: " << model->rowCount();
     });
 
     auto *headerLayout = new QHBoxLayout;

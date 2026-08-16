@@ -19,6 +19,7 @@
 #include <QSlider>
 #include <QDateEdit>
 #include <QDate>
+#include <QDebug>
 
 Dialog::Dialog(QWidget *parent)
     : QDialog(parent)
@@ -51,6 +52,8 @@ Dialog::Dialog(QWidget *parent)
     mainLayout->addWidget(settingsFrame, 1, 1);
     mainLayout->addWidget(resultFrame, 2, 0, 1, 2);
     mainLayout->setRowStretch(2, 1);
+
+    qDebug() << "Dialog initialized with objectName: " << objectName();
 }
 
 Dialog::~Dialog() = default;
@@ -90,6 +93,7 @@ void Dialog::onSaveButtonClicked()
 
     // 1件のレコードとしてテーブルの末尾に追加する
     model->appendRow(rowItems);
+    qDebug() << "Saved data to model. Current row count: " << model->rowCount();
 }
 
 void Dialog::onCancelButtonClicked()
@@ -129,4 +133,6 @@ void Dialog::onCancelButtonClicked()
         volumeSlider->setValue(50);
     if (birthdayEdit)
         birthdayEdit->setDate(QDate::currentDate());
+
+    qDebug() << "Reset all input fields to default values.";
 }
